@@ -24,7 +24,7 @@ Random Forest had the highest accuracy in both runs. Its replicated sensitivity 
 
 - **Browsing duration.** The baseline model predicted a purchase probability of 4.56% at 5 minutes and 5.29% at 10 minutes, with other predictors held at their sample medians or most frequent categories.
 - **Nonlinearity.** The natural spline improved in-sample fit, with an AIC of 7148.91 compared with 7204.91 for the baseline. The notebook uses an exploratory sensitivity check to examine the fitted curve near zero browsing time.
-**Visitor type.** Adding the duration-by-visitor-type interaction slightly reduced AIC to 7202.95. However, the joint likelihood-ratio test did not reach the conventional 5% significance level (p = 0.0508), suggesting limited overall evidence that the duration–purchase association differs across visitor types.
+- **Visitor type.** Adding the duration-by-visitor-type interaction slightly reduced AIC to 7202.95. However, the joint likelihood-ratio test did not reach the conventional 5% significance level (p = 0.0508), suggesting limited overall evidence that the duration–purchase association differs across visitor types.
 - **Page value.** Omitting `PageValues` increased AIC to 9277.84 and substantially changed the estimated association for `ExitRates`.
 
 The extension estimates associations from observational, completed-session data.
