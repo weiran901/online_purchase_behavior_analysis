@@ -33,7 +33,7 @@ The extension estimates associations from observational, completed-session data.
 
 The full project report is available here:
 
-[Final Project Report (PDF)](report/final_report.pdf)
+[Final Project Report (PDF)](notebooks/Online_Purchase_Behavior_Final_Report.pdf)
 
 The report presents the partial replication results, statistical modeling extensions, model comparisons, robustness checks, and limitations. The notebooks provide the complete Python code and reproducible analysis.
 
