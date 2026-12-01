@@ -8,15 +8,15 @@ Both notebooks use the UCI Online Shoppers Purchasing Intention Dataset (ID 468)
 
 ## Partial replication
 
-[Notebook 01](notebooks/01_replication.ipynb) compares Random Forest, linear support vector machine (SVM), and radial basis function (RBF) SVM results against Tables 3 and 5 of the paper. It uses the original class distribution and averages accuracy, sensitivity, specificity, and F1 across 100 random 70/30 training and validation splits. Each model fits its preprocessing pipeline on the training data for the split.
+[Notebook 01](notebooks/01_replication.ipynb) follows the published evaluation design for Random Forest and linear and radial basis function (RBF) support vector machines before oversampling. It averages four validation metrics across 100 random 70/30 splits. Each split fits preprocessing on its training data. The 100 trees cast individual class votes, and SVM parameters are selected once by grid search on the held-out portion of one 70/30 tuning partition.
 
-| Model | Published accuracy | Replicated accuracy | Published F1 | Replicated F1 |
+| Model | Accuracy (paper / Python) | Sensitivity (paper / Python) | Specificity (paper / Python) | F1 (paper / Python) |
 | --- | ---: | ---: | ---: | ---: |
-| Random Forest | 89.51% | 89.99% | 0.5800 | 0.6066 |
-| Linear SVM | 88.25% | 88.55% | 0.5200 | 0.5169 |
-| RBF SVM | 86.14% | 89.40% | 0.5300 | 0.5864 |
+| Random Forest | 89.51% / 89.99% | 0.57 / 0.5007 | 0.96 / 0.9727 | 0.58 / 0.6066 |
+| Linear SVM | 88.25% / 88.55% | 0.42 / 0.3948 | 0.97 / 0.9750 | 0.52 / 0.5153 |
+| RBF SVM | 86.14% / 89.40% | 0.46 / 0.4873 | 0.92 / 0.9682 | 0.53 / 0.5864 |
 
-Random Forest had the highest accuracy in both runs. Its replicated sensitivity was 50.07% and its specificity was 97.27%, showing how overall accuracy can obscure performance on purchasing sessions. The RBF SVM showed the largest accuracy difference from the paper and moved from third to second place. The notebook uses its own SVM tuning grid because the paper gives limited tuning details. The tuning subset can overlap with later validation splits.
+Random Forest had the highest accuracy in both analyses and identified only about half of the purchasing sessions in the replication. The RBF SVM accuracy differed by 3.26 percentage points and the SVM accuracy ranking reversed. The notebook records its chosen implementation details because the paper gives no split indices, full SVM grid, or exact Random Forest implementation. On these validation splits, the published RBF sensitivity and specificity imply an average accuracy ceiling of 85.62% even after allowing for rounding. This bounds what can be matched simultaneously on these splits.
 
 ## Statistical extension
 
