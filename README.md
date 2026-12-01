@@ -16,7 +16,7 @@ Both notebooks use the UCI Online Shoppers Purchasing Intention Dataset (ID 468)
 | Linear SVM | 88.25% / 88.55% | 0.42 / 0.3948 | 0.97 / 0.9750 | 0.52 / 0.5153 |
 | RBF SVM | 86.14% / 89.40% | 0.46 / 0.4873 | 0.92 / 0.9682 | 0.53 / 0.5864 |
 
-Random Forest had the highest accuracy in both analyses and identified only about half of the purchasing sessions in the replication. The RBF SVM accuracy differed by 3.26 percentage points and the SVM accuracy ranking reversed. The notebook records its chosen implementation details because the paper gives no split indices, full SVM grid, or exact Random Forest implementation. On these validation splits, the published RBF sensitivity and specificity imply an average accuracy ceiling of 85.62% even after allowing for rounding. This bounds what can be matched simultaneously on these splits.
+Random Forest had the highest accuracy in both analyses and identified only about half of the purchasing sessions in the replication. The RBF SVM accuracy differed by 3.26 percentage points and the SVM accuracy ranking reversed. The notebook records its chosen implementation details because the paper gives no split indices, full SVM grid, or exact Random Forest implementation. Using the class proportions from my 100 validation splits and allowing for rounding of the published TPR and TNR, a numerical consistency check gives an upper bound of 85.62% for RBF SVM accuracy. This bound is conditional on my validation splits and does not establish an error in the original study.
 
 ## Statistical extension
 
